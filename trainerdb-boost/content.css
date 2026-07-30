@@ -1,0 +1,342 @@
+/* ===== TrainerDB Boost — design tokens =====
+   Ink        #14181A  (dark base)
+   Board Cream#F1EADA  (light text on dark)
+   Emerald    #2E9E6C  (primary accent — echoes TrainerDB's own green)
+   Amber      #D98E3F  (hover / secondary accent, warm wood-piece tone)
+   Slate line #2A3230  (borders/dividers)
+   Display font: Georgia (serif, used only for the panel title)
+   UI font: system-ui (everything else)
+*/
+
+#tdb-boost-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 2147483000;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #14181A;
+  border: 1px solid #2A3230;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#tdb-boost-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  border-color: #2E9E6C;
+}
+
+#tdb-boost-fab svg {
+  width: 26px;
+  height: 26px;
+}
+
+#tdb-boost-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 22px;
+  z-index: 2147483000;
+  width: 300px;
+  max-height: 78vh;
+  overflow-y: auto;
+  background: #14181A;
+  border: 1px solid #2A3230;
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  transform-origin: bottom right;
+  animation: tdb-open 0.16s ease-out;
+}
+
+@keyframes tdb-open {
+  from { opacity: 0; transform: scale(0.92) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+#tdb-boost-panel[hidden] { display: none; }
+
+.tdb-header {
+  padding: 12px 14px;
+  background: repeating-linear-gradient(
+    45deg,
+    #1b201d, #1b201d 10px,
+    #171b19 10px, #171b19 20px
+  );
+  border-bottom: 1px solid #2A3230;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tdb-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #F1EADA;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.tdb-header span {
+  font-size: 10px;
+  color: #8ea89a;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.tdb-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tdb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #191f1c;
+  border: 1px solid #232b27;
+}
+
+.tdb-row-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.tdb-row-label strong {
+  font-size: 12.5px;
+  color: #F1EADA;
+  font-weight: 600;
+}
+
+.tdb-row-label small {
+  font-size: 10.5px;
+  color: #7f9186;
+}
+
+.tdb-btn {
+  border: none;
+  background: #2E9E6C;
+  color: #0e130f;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  white-space: nowrap;
+}
+
+.tdb-btn:hover { background: #37b87e; }
+
+.tdb-btn.tdb-secondary {
+  background: transparent;
+  color: #D98E3F;
+  border: 1px solid #3a3229;
+}
+
+.tdb-btn.tdb-secondary:hover { background: rgba(217, 142, 63, 0.1); }
+
+/* toggle switch */
+.tdb-switch {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.tdb-switch input { opacity: 0; width: 0; height: 0; }
+
+.tdb-slider {
+  position: absolute;
+  inset: 0;
+  background: #2A3230;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tdb-slider::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  left: 3px;
+  top: 3px;
+  background: #F1EADA;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+.tdb-switch input:checked + .tdb-slider {
+  background: #2E9E6C;
+}
+
+.tdb-switch input:checked + .tdb-slider::before {
+  transform: translateX(17px);
+}
+
+.tdb-footer {
+  padding: 8px 12px 11px;
+  font-size: 10px;
+  color: #5d6d63;
+  border-top: 1px solid #202623;
+  text-align: center;
+}
+
+/* tabs */
+.tdb-tabs {
+  display: flex;
+  border-bottom: 1px solid #2A3230;
+}
+
+.tdb-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #7f9186;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 9px 4px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.tdb-tab:hover { color: #cfd8d0; }
+
+.tdb-tab.active {
+  color: #2E9E6C;
+  border-bottom-color: #2E9E6C;
+}
+
+.tdb-tabpanel[hidden] { display: none; }
+
+/* form controls */
+.tdb-select,
+.tdb-input,
+.tdb-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #191f1c;
+  border: 1px solid #2A3230;
+  color: #F1EADA;
+  font-size: 11.5px;
+  border-radius: 7px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  font-family: inherit;
+}
+
+.tdb-textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.tdb-select:focus,
+.tdb-input:focus,
+.tdb-textarea:focus {
+  outline: 1px solid #2E9E6C;
+}
+
+.tdb-btn.tdb-full {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 11px;
+  margin-bottom: 6px;
+}
+
+.tdb-divider {
+  border: none;
+  border-top: 1px solid #232b27;
+  margin: 10px 0;
+}
+
+.tdb-result {
+  margin-top: 8px;
+  padding: 9px 10px;
+  background: #191f1c;
+  border: 1px solid #232b27;
+  border-radius: 8px;
+}
+
+.tdb-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2E9E6C;
+  margin-bottom: 5px;
+}
+
+.tdb-check-row {
+  font-size: 10.5px;
+  color: #b7c3ba;
+  line-height: 1.6;
+}
+
+.tdb-badge-ok {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2E9E6C;
+}
+
+.tdb-badge-fail {
+  font-size: 11px;
+  color: #D98E3F;
+}
+
+.tdb-toast {
+  position: fixed;
+  bottom: 84px;
+  right: 300px;
+  background: #14181A;
+  color: #F1EADA;
+  border: 1px solid #2E9E6C;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  z-index: 2147483001;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+  animation: tdb-fade 2.6s ease forwards;
+}
+
+@keyframes tdb-fade {
+  0%   { opacity: 0; transform: translateY(6px); }
+  10%  { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ===== Dark mode override for the TrainerDB site itself ===== */
+html.tdb-dark {
+  filter: invert(1) hue-rotate(180deg);
+  background: #fff;
+}
+
+/* Keep images/icons/videos looking normal by re-inverting them */
+html.tdb-dark img,
+html.tdb-dark video,
+html.tdb-dark picture,
+html.tdb-dark svg,
+html.tdb-dark [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* The extension's own UI must never be affected by the page's dark-mode filter */
+html.tdb-dark #tdb-boost-fab,
+html.tdb-dark #tdb-boost-panel,
+html.tdb-dark .tdb-toast {
+  filter: invert(1) hue-rotate(180deg);
+}

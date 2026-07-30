@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "TrainerDB Boost",
+  "version": "1.2.0",
+  "description": "Dark mode, filter/blog fixes, a job tracker, profile checker, match score, and FIDE verification for TrainerDB.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://trainerdb.com/*",
+    "https://www.trainerdb.com/*",
+    "https://ratings.fide.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://trainerdb.com/*", "https://www.trainerdb.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["tracker.html", "tracker.js", "tracker.css"],
+      "matches": ["https://trainerdb.com/*", "https://www.trainerdb.com/*"]
+    }
+  ]
+}
